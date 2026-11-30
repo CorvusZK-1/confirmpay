@@ -25,7 +25,7 @@ Both are 0.10 tUSD8, open to any payer, and valid until Jan 30, 2027, 4 PM PT (u
 
 To pay, register a name or create an invoice, connect MetaMask or Rabby; the page adds Aevum testnet (chain 44005) for you. You need test tUSD8 and a little tQDAY from the Aevum faucet.
 
-**About gasless pay on the hosted page:** the public page is a static site on GitHub Pages, so it has no relayer behind it. There, "Pay without gas" explains that and "Pay with my own gas" works as normal; take-back falls back to a normal wallet transaction. Gasless pay and gasless take-back work when you run the server yourself (below), and are shown in the demo video and in [docs/EVIDENCE.md](docs/EVIDENCE.md). To check a running relayer end to end: `node app/scripts/relay-e2e.mjs http://127.0.0.1:8787` (uses test keys from `~/.secrets`). The page can use a hosted relayer: set `<meta name="confirmpay-api" content="https://…">` in `index.html`.
+**Gasless pay on the hosted page:** the page is a static site on GitHub Pages, and it calls a hosted relayer at https://confirmpay-relayer.vercel.app (Vercel free Hobby plan, code in [relayer-vercel/](relayer-vercel/)). "Pay without gas" and the gasless take-back work there with a browser wallet that holds test tUSD8 but no tQDAY. The relayer pays gas from its own throwaway test wallet, `0xf756e4458E54032A54caAE63f4A8c0d6874Ff953`, which holds only a small amount of tQDAY. On serverless, the relayer's rate limits are kept per function instance, so they are best-effort; the wallet's small balance is the hard cap. If the relayer is down or out of gas, "Pay with my own gas" still works. To check a relayer end to end: `node app/scripts/relay-e2e.mjs https://confirmpay-relayer.vercel.app` (uses test keys from `~/.secrets`).
 
 ## The problem
 A crypto payment shows a 42-character address, not a name. Fake invoices, lookalike names and copy-paste mistakes cost real money, and a confirmed transfer can't be undone. Banks solve the first part with *Confirmation of Payee* and the second with clearing windows. ConfirmPay brings both on chain, enforced by the contract rather than by the app.
@@ -136,6 +136,7 @@ No precompile is called.
 src/            ConfirmPay.sol, PayeeRegistry.sol, IdentityRegistry8004.sol, IERC3009.sol
 test/           unit/fuzz tests (mock tUSD8), Extensions.t.sol (take-back, ERC-8004), fork/ (real tUSD8)
 script/, deploy.sh, tools/check-shanghai.mjs
+relayer-vercel/ the same relayer as Vercel functions (hosted demo)
 app/            server.mjs (web + relayer), lib/ (chain config, ABIs, relayer), web/ (UI), scripts/ (demo), Dockerfile
 docs/           ARCHITECTURE.md, EVIDENCE.md, VIDEO_SCRIPT.md
 video/          headless recorder for the demo video

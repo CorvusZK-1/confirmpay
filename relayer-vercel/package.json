@@ -1,0 +1,9 @@
+{
+  "name": "confirmpay-relayer",
+  "private": true,
+  "type": "module",
+  "description": "ConfirmPay gasless relayer API as Vercel functions (QDay Aevum testnet)",
+  "license": "MIT",
+  "engines": { "node": "22.x" },
+  "dependencies": { "viem": "^2.58.8" }
+}

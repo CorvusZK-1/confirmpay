@@ -33,4 +33,4 @@ Testnet prototype, not audited.
 - On-chain evidence (every demo transaction): https://github.com/CorvusZK-1/confirmpay/blob/main/docs/EVIDENCE.md
 
 ## Note for judges (optional field)
-The hosted page is a static site. Lookup, the name check, the payee check, the activity feed, and wallet payments all work there. Gasless pay and gasless take-back need the relayer server (`cd app && npm start`); they're shown in the video and in EVIDENCE.md.
+The hosted page is a static site on GitHub Pages, backed by a gasless relayer on Vercel's free plan (https://confirmpay-relayer.vercel.app). Lookup, the name check, the payee check, the activity feed, wallet payments, and gasless pay and take-back all work there. Gasless actions need a browser wallet holding test tUSD8.

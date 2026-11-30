@@ -1,0 +1,4 @@
+{
+  "functions": { "api/*.mjs": { "maxDuration": 30 } },
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "x-content-type-options", "value": "nosniff" }, { "key": "referrer-policy", "value": "no-referrer" }] }]
+}
