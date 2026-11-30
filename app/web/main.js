@@ -1,5 +1,7 @@
 // ConfirmPay web demo (vanilla JS + viem). Reads go straight to the Aevum RPC; gasless payments go
-// through the local relayer (/api/relay). All on-chain text is escaped before display.
+// through the relayer API (/api/relay). The page also works as a static site (e.g. GitHub Pages):
+// set <meta name="confirmpay-api" content="https://your-relayer"> to point it at a hosted relayer;
+// with no relayer, gasless buttons explain that and normal wallet payments still work. All on-chain text is escaped before display.
 import { createPublicClient, createWalletClient, custom, http, keccak256, toHex, isAddress, isHex, parseUnits, formatUnits, BaseError, ContractFunctionRevertedError } from "viem";
 import { aevum, CONFIRMPAY, REGISTRY, IDENTITY, TUSD8, DEPLOY_BLOCK, EXPLORER, tokenAbi, tusd8Domain, receiveAuthTypes, confirmPayDomain, recallTypes, txLink, addrLink } from "../lib/aevum.mjs";
 import { confirmPayAbi, registryAbi, identityAbi } from "../lib/abis.mjs";
@@ -13,7 +15,9 @@ const ZERO = "0x0000000000000000000000000000000000000000";
 const pub = createPublicClient({ chain: aevum, transport: http() });
 let account = null, wallet = null, ticker = null, mode = null; // mode: "injected" | "demo"
 let cfg = {}, lastTx = null;
-const cfgReady = fetch("/api/config").then((r) => r.json()).then((c) => { cfg = c; if (c.demoBuyer && !window.ethereum) $("connect").textContent = "Use demo buyer wallet"; }).catch(() => {});
+const API = (document.querySelector('meta[name="confirmpay-api"]')?.content || "").replace(/\/$/, "");
+const NO_RELAYER = "The gasless relayer isn't available on this copy of the demo. Use \"Pay with my own gas\" with a browser wallet (it needs a little tQDAY for gas).";
+const cfgReady = fetch(`${API}/api/config`).then((r) => r.json()).then((c) => { cfg = c; if (c.demoBuyer && !window.ethereum) $("connect").textContent = "Use demo buyer wallet"; }).catch(() => {});
 
 function toast(msg, ms = 4000) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = "none"), ms); }
 function errText(e) {
@@ -55,7 +59,7 @@ async function needInjected() { await needWallet(); if (mode !== "injected") thr
 // Gasless signatures: browser wallet signs, or (local DEMO_MODE only) the server's test buyer signs.
 async function signPay(id, inv) {
   if (mode === "demo") {
-    const r = await fetch("/api/demo/sign-pay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invoiceId: id }) });
+    const r = await fetch(`${API}/api/demo/sign-pay`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invoiceId: id }) });
     const j = await r.json(); if (!r.ok) throw new Error(j.error); return j.auth;
   }
   const nonce = await pub.readContract({ address: CONFIRMPAY, abi: confirmPayAbi, functionName: "authorizationNonce", args: [id] });
@@ -65,7 +69,7 @@ async function signPay(id, inv) {
 }
 async function signRecall(id) {
   if (mode === "demo") {
-    const r = await fetch("/api/demo/sign-recall", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invoiceId: id }) });
+    const r = await fetch(`${API}/api/demo/sign-recall`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invoiceId: id }) });
     const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
   }
   const deadline = BigInt(Math.floor(Date.now() / 1000) + 600);
@@ -73,8 +77,10 @@ async function signRecall(id) {
   return { deadline: deadline.toString(), signature };
 }
 async function postJson(path, body) {
-  const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+  let r;
+  try { r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error(NO_RELAYER); }
+  const j = await r.json().catch(() => ({ error: NO_RELAYER })); if (!r.ok) throw new Error(j.error); return j;
 }
 $("connect").addEventListener("click", () => connect().catch((e) => toast(errText(e))));
 async function needWallet() { if (!account) await connect(); if (!account) throw new Error("Connect a wallet first."); }
@@ -157,7 +163,7 @@ $("doInv").addEventListener("click", async () => {
     const payBy = BigInt(Math.floor(Date.now() / 1000) + hours * 3600);
     const id = await pub.readContract({ address: CONFIRMPAY, abi: confirmPayAbi, functionName: "invoiceId", args: [account, salt] });
     const hash = await sendTx({ address: CONFIRMPAY, abi: confirmPayAbi, functionName: "createInvoice", args: [salt, payer, amt, payBy, keccak256(toHex(memo || "invoice"))] });
-    const link = `${location.origin}/?invoice=${id}`;
+    const link = `${location.origin}${location.pathname}?invoice=${id}`;
     out.innerHTML = `<div class="alert ok">✓ Invoice created for ${fmt(amt)} tUSD8. Send your customer this link:<div class="mono">${esc(link)}</div><a href="${txLink(hash)}" target="_blank" rel="noopener">View on explorer</a></div>`;
   } catch (e) { out.innerHTML = `<div class="alert bad">${esc(errText(e))}</div>`; }
 });
@@ -214,10 +220,11 @@ async function renderInvoice() {
     $("payGasless").addEventListener("click", async (ev) => {
       try {
         if (!(await check())) throw new Error("Type the matching business name first.");
+        await cfgReady; if (!cfg.relayer) throw new Error(NO_RELAYER);
         await needWallet();
         ev.target.disabled = true;
         const auth = await signPay(id, inv);
-        const j = await postJson("/api/relay", { invoiceId: id, expectedNameKey: await nameKey(), auth });
+        const j = await postJson(`${API}/api/relay`, { invoiceId: id, expectedNameKey: await nameKey(), auth });
         toast("Signed. The relayer is paying the gas…");
         await pub.waitForTransactionReceipt({ hash: j.hash });
         toast("Paid. Money is on hold for 10 minutes.");
@@ -248,9 +255,15 @@ async function renderInvoice() {
     const act = (fn) => async (ev) => { try { await needInjected(); ev.target.disabled = true; const h = await sendTx({ address: CONFIRMPAY, abi: confirmPayAbi, functionName: fn, args: [id] }); toast("Done."); renderInvoice(); } catch (e) { ev.target.disabled = false; toast(errText(e), 7000); } };
     $("recall").addEventListener("click", async (ev) => {
       try {
+        await cfgReady;
+        if (!cfg.relayer) { // no relayer: take it back directly from the wallet (needs a little tQDAY)
+          await needInjected(); ev.target.disabled = true;
+          await sendTx({ address: CONFIRMPAY, abi: confirmPayAbi, functionName: "recall", args: [id] });
+          toast("Done. Your money is back in your wallet."); renderInvoice(); return;
+        }
         await needWallet(); ev.target.disabled = true;
         const { deadline, signature } = await signRecall(id);
-        const j = await postJson("/api/relay-recall", { invoiceId: id, deadline, signature });
+        const j = await postJson(`${API}/api/relay-recall`, { invoiceId: id, deadline, signature });
         toast("Signed. Taking your money back…");
         await pub.waitForTransactionReceipt({ hash: j.hash });
         toast("Done. Your money is back in your wallet.");
@@ -294,7 +307,7 @@ async function loadActivity() {
         default: return esc(l.eventName);
       }
     };
-    list.innerHTML = logs.length ? logs.map((l) => `<li>${label(l)} · <a href="${txLink(l.transactionHash)}" target="_blank" rel="noopener">tx</a>${l.args?.id ? ` · <a href="/?invoice=${esc(l.args.id)}">open</a>` : ""}</li>`).join("") : "<li>No activity yet.</li>";
+    list.innerHTML = logs.length ? logs.map((l) => `<li>${label(l)} · <a href="${txLink(l.transactionHash)}" target="_blank" rel="noopener">tx</a>${l.args?.id ? ` · <a href="?invoice=${esc(l.args.id)}">open</a>` : ""}</li>`).join("") : "<li>No activity yet.</li>";
   } catch (e) { list.innerHTML = `<li>${esc(errText(e))}</li>`; }
 }
 $("loadAct").addEventListener("click", loadActivity);

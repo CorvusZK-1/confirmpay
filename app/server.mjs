@@ -30,7 +30,7 @@ if (DEMO) {
   if (bk) demoBuyer = privateKeyToAccount(key(bk));
 }
 
-const files = { "/": ["web/index.html", "text/html"], "/app.js": ["web/dist-app.js", "text/javascript"], "/style.css": ["web/style.css", "text/css"] };
+const files = { "/": ["web/index.html", "text/html"], "/index.html": ["web/index.html", "text/html"], "/app.js": ["web/dist-app.js", "text/javascript"], "/style.css": ["web/style.css", "text/css"] };
 const trusted = process.env.TRUSTED_IP_HEADER?.toLowerCase();
 // Client IP: first entry of the trusted proxy header (e.g. x-forwarded-for on Render), else the socket address.
 const clientIp = (req) => { const h = trusted && req.headers[trusted]; return String((h && String(h).split(",")[0].trim()) || req.socket.remoteAddress); };
@@ -39,7 +39,10 @@ const apiHits = new Map();
 const apiOk = (ip) => { const t = Date.now(); const arr = (apiHits.get(ip) || []).filter((x) => t - x < 60_000); if (arr.length >= 60) { apiHits.set(ip, arr); return false; } arr.push(t); apiHits.set(ip, arr); if (apiHits.size > 50_000) apiHits.clear(); return true; };
 let gasCache = { at: 0, value: 0n };
 const relayerGas = async () => { if (Date.now() - gasCache.at > 30_000) gasCache = { at: Date.now(), value: await publicClient.getBalance({ address: account.address }) }; return gasCache.value; };
-const json = (res, status, obj) => { res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" }); res.end(JSON.stringify(obj)); };
+// CORS: the relayer API may be called from a static copy of the page (e.g. GitHub Pages). Requests are
+// signature-bound and rate-limited, so any origin is allowed.
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "600" };
+const json = (res, status, obj) => { res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store", ...CORS }); res.end(JSON.stringify(obj)); };
 async function readBody(req) {
   let body = "";
   for await (const c of req) { body += c; if (body.length > 4096) throw Object.assign(new Error("request too large"), { status: 413 }); }
@@ -57,6 +60,7 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { "content-type": type, "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY" });
       return res.end(fs.readFileSync(new URL(f, import.meta.url)));
     }
+    if (req.method === "OPTIONS" && url.pathname.startsWith("/api/")) { res.writeHead(204, CORS); return res.end(); }
     if (req.method === "GET" && url.pathname === "/healthz") return json(res, 200, { ok: true });
     if (req.method === "GET" && url.pathname === "/api/config") {
       const gas = await relayerGas();

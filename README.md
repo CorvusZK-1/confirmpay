@@ -6,11 +6,26 @@ ConfirmPay brings bank-style **Confirmation of Payee** to stablecoin invoices on
 
 Built for the QDay Aevum Builder Challenge #1. Tracks: **Confirmation of Payee** (primary) and **Invoice Payments**.
 
+- **Try it live:** https://corvuszk-1.github.io/confirmpay/ (see [Try it](#try-it) for sample invoice codes)
 - Demo video (2:25): [video/ConfirmPay-demo.mp4](video/ConfirmPay-demo.mp4)
 - Live testnet contracts, source verified: [Deployments](#deployments-aevum-testnet-44005)
 - Every demo transaction with explorer links: [docs/EVIDENCE.md](docs/EVIDENCE.md)
 - Design and threat model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Demo video script: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)
+
+## Try it
+Open **https://corvuszk-1.github.io/confirmpay/**. You can do the read-only checks without a wallet:
+
+| Paste this invoice code in **Pay an invoice** | What you'll see |
+|---|---|
+| `0xb30b9a4d65320fe84857c13bfea0f5807901182b3188984cb8023904d038fd20` | A real invoice from **Acme Roofing (Demo)**, with its ERC-8004 identity check. Type `Acme Roofing (Demo)` to get the green match. |
+| `0xd9c43a20059d0755fd589dc70a8b1d215148bde19e5ef0d04b14a6075cf2fd14` | A fake invoice from the lookalike **Acme Roofinq (Demo)**. Type the name on your paperwork, `Acme Roofing (Demo)`, and it shows a mismatch. If you try to pay anyway, the contract refuses (`NameMismatch`). |
+
+Both are 0.10 tUSD8, open to any payer, and valid until Jan 31, 2027 (unless someone pays them first). **Check a payee** and **Activity** also work without a wallet.
+
+To pay, register a name or create an invoice, connect MetaMask or Rabby; the page adds Aevum testnet (chain 44005) for you. You need test tUSD8 and a little tQDAY from the Aevum faucet.
+
+**About gasless pay on the hosted page:** the public page is a static site on GitHub Pages, so it has no relayer behind it. There, "Pay without gas" explains that and "Pay with my own gas" works as normal; take-back falls back to a normal wallet transaction. Gasless pay and gasless take-back work when you run the server yourself (below), and are shown in the demo video and in [docs/EVIDENCE.md](docs/EVIDENCE.md). To check a running relayer end to end: `node app/scripts/relay-e2e.mjs http://127.0.0.1:8787` (uses test keys from `~/.secrets`). The page can use a hosted relayer: set `<meta name="confirmpay-api" content="https://…">` in `index.html`.
 
 ## The problem
 A crypto payment shows a 42-character address, not a name. Fake invoices, lookalike names and copy-paste mistakes cost real money, and a confirmed transfer can't be undone. Banks solve the first part with *Confirmation of Payee* and the second with clearing windows. ConfirmPay brings both on chain, enforced by the contract rather than by the app.
@@ -83,6 +98,8 @@ Environment variables:
 | `PORT` / `HOST` | Defaults: 8787 / 127.0.0.1. |
 | `TRUSTED_IP_HEADER` | The client-IP header to trust when the app runs behind a proxy. |
 | `DEMO_MODE=1` | Localhost only. Adds a server-held test buyer wallet, so the flow can be shown without a browser extension. |
+
+Static copy of the page (what GitHub Pages serves): `cd app && npm run build`, then publish `web/index.html`, `web/style.css` and `web/dist-app.js` (renamed `app.js`).
 
 Docker:
 ```bash
