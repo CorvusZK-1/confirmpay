@@ -1,0 +1,21 @@
+// Creates a fresh 0.25 tUSD8 invoice (vendor -> demo buyer) for the screen recording. Prints ids only.
+import fs from "node:fs";
+import { createPublicClient, createWalletClient, http, keccak256, toHex } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { aevum, CONFIRMPAY } from "../lib/aevum.mjs";
+import { confirmPayAbi } from "../lib/abis.mjs";
+import { loadEnvFile, key } from "../lib/env.mjs";
+const demo = loadEnvFile("confirmpay-demo.env");
+const vendor = privateKeyToAccount(key(demo.VENDOR_PRIVATE_KEY));
+const buyer = privateKeyToAccount(key(demo.BUYER_PRIVATE_KEY));
+const pub = createPublicClient({ chain: aevum, transport: http() });
+const salt = keccak256(toHex(`video-${Date.now()}`));
+const id = await pub.readContract({ address: CONFIRMPAY, abi: confirmPayAbi, functionName: "invoiceId", args: [vendor.address, salt] });
+const params = { address: CONFIRMPAY, abi: confirmPayAbi, functionName: "createInvoice", args: [salt, buyer.address, 250_000n, BigInt(Math.floor(Date.now() / 1000) + 86400), keccak256(toHex("Invoice 1042: roof repair deposit"))], account: vendor };
+await pub.simulateContract(params);
+const hash = await createWalletClient({ account: vendor, chain: aevum, transport: http() }).writeContract({ ...params, type: "legacy" });
+await pub.waitForTransactionReceipt({ hash });
+const st = JSON.parse(fs.readFileSync(new URL("../demo-state-v2.json", import.meta.url), "utf8"));
+const out = { real: id, realCreateTx: hash, scam: st.ids.scam, released: st.ids.E, releasedRun1: JSON.parse(fs.readFileSync(new URL("../demo-state-v2-run1.json", import.meta.url), "utf8")).ids.C };
+fs.writeFileSync(new URL("../../video/ids.json", import.meta.url), JSON.stringify(out, null, 2));
+console.log(JSON.stringify(out, null, 2));

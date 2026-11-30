@@ -1,0 +1,176 @@
+{
+  "steps": {
+    "fundScammer": {
+      "hash": "0x1d15a18e1ad023bcba387faec233b3590a8cf67421ef27fd5dec3914c099f2aa",
+      "block": "4540546",
+      "gasUsed": "21000"
+    },
+    "identityRegister8004": {
+      "hash": "0x53fb945e892b792f840cdce3d6c14c1b95da01821416282d7f4c6a0a2147287c",
+      "block": "4540550",
+      "gasUsed": "282280",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "linkIdentity8004": {
+      "hash": "0xec44183b03cea31867131595c3c9931998468f98137bcec0cb7e8c5a8f4385cf",
+      "block": "4540557",
+      "gasUsed": "76908",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "vendorTopUpPayer": {
+      "hash": "0xe8f6634d1f192172bf2788805333b755e3a4ae32e9cde5f1dd7653fd1da51d49",
+      "block": "4540564",
+      "gasUsed": "45283",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "vendorTopUpBuyer": {
+      "hash": "0x8f914e0b5205e22bcf0488efe2c59370a03a1f30dcb2c849c614d25cb8266696",
+      "block": "4540571",
+      "gasUsed": "62383",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "scammerRegister": {
+      "hash": "0xc266e8482923bb83945c0fb02256dd99eb317c372d37158408bbb7b2c0d5249a",
+      "block": "4540574",
+      "gasUsed": "122661",
+      "from": "0x8daF48331C3a45d5ea516ff47c876499EF17c004"
+    },
+    "scamInvoice": {
+      "hash": "0xf2739b379b0ca04aea928e49b6ceefd055eafff6b890fe142534f34df8d558ee",
+      "block": "4540578",
+      "gasUsed": "132618",
+      "from": "0x8daF48331C3a45d5ea516ff47c876499EF17c004"
+    },
+    "createInvoiceA": {
+      "hash": "0x1e7e9f0f56795e341f26492dec6a38272a37e38dc2ca8de467e59a708ed164a8",
+      "block": "4540586",
+      "gasUsed": "132642",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "approve": {
+      "hash": "0x435091d0857f068fe7ca520b2e5a0a36b6eac4fb869a4cf7b4fb0be517bfc83c",
+      "block": "4540589",
+      "gasUsed": "55580",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "payA": {
+      "hash": "0xc184a2181ae413bbb5fad719e333beeb783aee61fd847fff4bf1a06ba0b76e4b",
+      "block": "4540595",
+      "gasUsed": "120759",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "recallA": {
+      "hash": "0xd5ee219fe00f8bc4101f80915c4a52abd27c9c2c04b0a6542e93bd6098bf2b6d",
+      "block": "4540602",
+      "gasUsed": "53673",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "createInvoiceB": {
+      "hash": "0x538e05f8462d3a8dd397abd6c8f40bab67153e3ebb5b26892b01564050b9fec2",
+      "block": "4540605",
+      "gasUsed": "132642",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "payB": {
+      "hash": "0x061d6e4233f3c8c6ac15454a9fd48c89293619fcc5e0d1d3e39615f2c05b2d7e",
+      "block": "4540612",
+      "gasUsed": "115959",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "createInvoiceC": {
+      "hash": "0x538dd743d013fa4e40af085958ac1c182c7c9c61b1c73b73b79f00a8488d7695",
+      "block": "4540616",
+      "gasUsed": "132642",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "payGaslessC": {
+      "hash": "0x8e621f537b49a7d0a2f9949b5626d5a6f43c17193cda0a7f554f8fc2c57b3abc",
+      "block": "4540621",
+      "gasUsed": "138982",
+      "via": "relayer API /api/relay",
+      "signer": "0xcd3B3aaFb2d6FAb39B58c489a714d7CD2E28E361"
+    },
+    "recallGaslessC": {
+      "hash": "0xf44f67611eeee6d8688d99193b2278931740a20cf41739f5ce957763488e806e",
+      "block": "4540629",
+      "gasUsed": "65086",
+      "via": "relayer API /api/relay-recall",
+      "signer": "0xcd3B3aaFb2d6FAb39B58c489a714d7CD2E28E361"
+    },
+    "createInvoiceE": {
+      "hash": "0x662701157b21f486ab6f06cc21b897bba4e7602e4404d49e6644742c8db8d2e1",
+      "block": "4540635",
+      "gasUsed": "132642",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "payGaslessE": {
+      "hash": "0x826186f81a0810fc45d0d01a67b97929c2e1f3adb0b56866d6562ac3dd5c11b2",
+      "block": "4540639",
+      "gasUsed": "138982",
+      "via": "relayer API /api/relay",
+      "signer": "0xcd3B3aaFb2d6FAb39B58c489a714d7CD2E28E361"
+    },
+    "releaseB": {
+      "hash": "0x87318a62f43645f1fedd6f72e753667530a1b1509ca5eaf91885d60b4d7748e0",
+      "block": "4541210",
+      "gasUsed": "63418",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "releaseE": {
+      "hash": "0xcd69e7c7967b2f8871752e8aa075c90e0afa2a21ac82fa3b0af49851b7ae8f83",
+      "block": "4541236",
+      "gasUsed": "58618",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    }
+  },
+  "checks": {
+    "scamInvoicePaidWithRealVendorName": "refused with NameMismatch (simulated on the live contract, no gas spent)",
+    "scamViaRelayer": "HTTP 422: The name you confirmed does not match this payee. Payment stopped; nothing was sent.",
+    "earlyReleaseRefused": "refused with HoldActive (simulated on the live contract, no gas spent)",
+    "relayerReplay": "HTTP 409: invoice is held",
+    "forgedRecallViaRelayer": "HTTP 422: That signature is not from the person who paid.",
+    "recallAfterReleaseRefused": "refused with WrongStatus (simulated on the live contract, no gas spent)",
+    "identityLink": "vendor linked ERC-8004 identity #1 in 0x55319Ee7748f234C58ebC5EB69406Cad733C82a1, valid=true"
+  },
+  "ids": {
+    "agentId": "1",
+    "scam": "0x1ef882818281ca9a4170c5584603675e3ee88699df57e84d968106fc20848298",
+    "A": "0x4be2c56b04e46a1a0203cde1c28005e4dc296f811326bc687548756a7cc3d78d",
+    "B": "0xf361ee2f8fe8115592d75faa06fd9f8f42b5b27c04db699b5759c5d2ba0bb77a",
+    "C": "0x66dea6aadd2e5f66dcd9823e14b089558dd74b56966169d2c6131af114be11fd",
+    "E": "0xdee3af63502163e8a893b7976abac795a490f7be4ef8d16b927867e1fbc7564a"
+  },
+  "addresses": {
+    "payer": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b",
+    "vendor": "0xD4E9f3D729A81753e86a344BaA89bc5223238722",
+    "buyer": "0xcd3B3aaFb2d6FAb39B58c489a714d7CD2E28E361",
+    "scammer": "0x8daF48331C3a45d5ea516ff47c876499EF17c004"
+  },
+  "contracts": {
+    "identity": "0x55319Ee7748f234C58ebC5EB69406Cad733C82a1",
+    "registry": "0x8E83419D8A57410e22dD30310937Ffa3f7D023bd",
+    "confirmPay": "0x54Fc0DA79Eb0ada1e0EE7917DBEa23E2B2708674"
+  },
+  "finalBalances": {
+    "payer": {
+      "tQDAY": "0.964619",
+      "tUSD8": "1.00"
+    },
+    "vendor": {
+      "tQDAY": "0.017236",
+      "tUSD8": "3.00"
+    },
+    "buyer": {
+      "tQDAY": "0.000000",
+      "tUSD8": "1.00"
+    },
+    "scammer": {
+      "tQDAY": "0.004694",
+      "tUSD8": "0.00"
+    },
+    "confirmPayContract": {
+      "tQDAY": "0.000000",
+      "tUSD8": "0.00"
+    }
+  }
+}

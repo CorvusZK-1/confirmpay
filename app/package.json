@@ -1,0 +1,25 @@
+{
+  "name": "confirmpay-app",
+  "version": "1.0.0",
+  "description": "ConfirmPay web app + gasless relayer (QDay Aevum testnet)",
+  "scripts": {
+    "build": "esbuild web/main.js --bundle --format=esm --minify --outfile=web/dist-app.js",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node scripts/onchain-demo.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "viem": "^2.58.8"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

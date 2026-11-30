@@ -1,0 +1,137 @@
+{
+  "steps": {
+    "fundVendor": {
+      "hash": "0x4fb363c47f04d02de41aa6139913a40af26494e3f8a661a514a0b8530158e3e4",
+      "block": "4538027",
+      "gasUsed": "21000"
+    },
+    "register": {
+      "hash": "0xb35759e9e3f8396481409796c3bac6d78e2723589e06f6f6f3150d5a582e36ec",
+      "block": "4538031",
+      "gasUsed": "122661",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "createInvoiceA": {
+      "hash": "0xb2732dfdae5c87ec5177fc89d233f27e7a7301367d29c795807cb01d567b483e",
+      "block": "4538040",
+      "gasUsed": "132501",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "approve": {
+      "hash": "0xdeec21f9016a2a792cf789a3652de8132816886b9a3de8dd1d2f455874edb8eb",
+      "block": "4538045",
+      "gasUsed": "55580",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "payA": {
+      "hash": "0x3fcf6939648e8084040e792854adffb94e7c5da4773b9a1ac6ae1bde570b0ada",
+      "block": "4538052",
+      "gasUsed": "120737",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "recallA": {
+      "hash": "0x9864e884664ceb16c23388a7c80dcf8f327afccb640c82372a05b44141a2f661",
+      "block": "4538059",
+      "gasUsed": "53614",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "createInvoiceB": {
+      "hash": "0xb2c9e8375d3f0a1c8ac8cf7ffe19405e08e5ee5e2d427b9d23f39fa68fb7460d",
+      "block": "4538063",
+      "gasUsed": "132489",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "payB": {
+      "hash": "0xa2b5ba884780aafb4acc48acc0e602bb02ec985bd498993d9099342b658d9826",
+      "block": "4538067",
+      "gasUsed": "115937",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "fundBuyer": {
+      "hash": "0xc7f9d1e3175104db871c6668fa3cadbd1187d32f493455dc3cf2dc0929624133",
+      "block": "4538073",
+      "gasUsed": "62383",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "createInvoiceC": {
+      "hash": "0x16afb508ee1312372ca7261c8fdf16bf117355421aa4301482dcbf4fb0b7752d",
+      "block": "4538077",
+      "gasUsed": "132489",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "payGaslessC": {
+      "hash": "0x10ed147ce8d1e9c08e817603f5bcefb9952ddb25596455dea34df0b0f19e3748",
+      "block": "4538083",
+      "gasUsed": "134196",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "releaseB": {
+      "hash": "0xeacae62bedc696275c734fb3b9925c99c4a917c71ceb994e2025742d0d7b7c23",
+      "block": "4538666",
+      "gasUsed": "80548",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "releaseC": {
+      "hash": "0x496e3835fade31f6c3fac195314744f4e016aae70da05cbdc58056ee8a507738",
+      "block": "4538681",
+      "gasUsed": "58648",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "fundBuyer2": {
+      "hash": "0x4af79ed22524f40fab6a037a78b93a32dc3904b5f941a3bd962f9db53b9a2b6e",
+      "block": "4538712",
+      "gasUsed": "62383",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    },
+    "createInvoiceD": {
+      "hash": "0x1e6f7cd719b523882781c1811d6764f2512d84bdfd3c4b524443da183ec163a9",
+      "block": "4538715",
+      "gasUsed": "132501",
+      "from": "0xD4E9f3D729A81753e86a344BaA89bc5223238722"
+    },
+    "relayPayD": {
+      "hash": "0xeeba19682bbfc967a4813172d5c6fa9dc716450f4ac7f027a67c2c433b60570e",
+      "block": "4538723",
+      "gasUsed": "151284",
+      "via": "local relayer API"
+    },
+    "releaseD": {
+      "hash": "0x04a7e23deacb722390eb5eb111feeef65d64ec1368f399270e97c48456f6f541",
+      "block": "4539324",
+      "gasUsed": "58636",
+      "from": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b"
+    }
+  },
+  "addresses": {
+    "payer": "0x43461aE4e8c7be905D2704fE666334af3bf2c94b",
+    "vendor": "0xD4E9f3D729A81753e86a344BaA89bc5223238722",
+    "buyer": "0xcd3B3aaFb2d6FAb39B58c489a714d7CD2E28E361"
+  },
+  "checks": {
+    "wrongNameRefused": "refused with NameMismatch (simulated, no gas spent)",
+    "earlyReleaseRefused": "refused with HoldActive (simulated, no gas spent)",
+    "relayerWrongName": "HTTP 422: The name you confirmed does not match this payee. Payment stopped; nothing was sent.",
+    "relayerReplay": "HTTP 409: invoice is held"
+  },
+  "buyerGasBalance": "0",
+  "ids": {
+    "A": "0x0a49fdaca6d39aed6f9efee17b6c517c43c119a986a5acaa0b5602c79fc63d6b",
+    "B": "0xb20407be564138c99ddbdd03471329ecd069405ba4f87866fcddb49735a191e0",
+    "C": "0x1495a86b033cabae61bdec7f0265bdf055754f9be3b9da8539e47aa78b7e94d3",
+    "D": "0x2cdd77f4418df5cf018075f036dca15f70689dc4739318bab91aed0083cf3a9d"
+  },
+  "finalBalances": {
+    "payer": {
+      "tQDAY": "0.987110",
+      "tUSD8": "3.00"
+    },
+    "vendor": {
+      "tQDAY": "0.009376",
+      "tUSD8": "2.00"
+    },
+    "buyer": {
+      "tQDAY": "0.000000",
+      "tUSD8": "0.00"
+    }
+  }
+}
