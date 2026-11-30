@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ConfirmPay — see the name before you pay</title>
+<meta name="confirmpay-api" content="" />
+<meta name="description" content="ConfirmPay: see the registered name before you pay a stablecoin invoice, and get 10 minutes to take it back. QDay Aevum testnet demo." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">✓</span> ConfirmPay <small>QDay Aevum testnet · test tokens only</small></div>
+  <div class="wallet">
+    <span id="acct">Not connected</span>
+    <button id="connect">Connect wallet</button>
+  </div>
+</header>
+<nav>
+  <button data-tab="pay" class="active">Pay an invoice</button>
+  <button data-tab="check">Check a payee</button>
+  <button data-tab="vendor">I'm a vendor</button>
+  <button data-tab="activity">Activity</button>
+</nav>
+<main>
+  <section id="tab-pay" class="tab active">
+    <h2>Pay an invoice</h2>
+    <p class="hint">Paste the invoice code you were sent. You'll see who really gets the money before anything moves, and you can take it back for 10 minutes — no gas needed.</p>
+    <label>Invoice code <input id="payId" placeholder="0x…" spellcheck="false" /></label>
+    <button id="loadInv">Look up invoice</button>
+    <div id="invCard"></div>
+  </section>
+
+  <section id="tab-check" class="tab">
+    <h2>Check a payee</h2>
+    <p class="hint">Type a business name or paste a wallet address. ConfirmPay tells you if they match the public registry.</p>
+    <label>Business name <input id="chkName" placeholder="Acme Roofing (Demo)" /></label>
+    <label>Wallet address (optional) <input id="chkAddr" placeholder="0x…" spellcheck="false" /></label>
+    <button id="doCheck">Check</button>
+    <div id="chkResult"></div>
+  </section>
+
+  <section id="tab-vendor" class="tab">
+    <h2>Vendor: claim your name</h2>
+    <p class="hint">One public name per wallet. Letters are case-insensitive and must be plain ASCII, so lookalike names can't be registered.</p>
+    <label>Business name <input id="regName" placeholder="Your Business LLC" maxlength="64" /></label>
+    <button id="doReg">Register name</button>
+    <div id="regResult"></div>
+    <h2>Optional: link an ERC-8004 identity</h2>
+    <p class="hint">Creates a portable ERC-8004 identity for this wallet and links it to your name. Payers see a second, independent check on the payee card.</p>
+    <button id="doLink" class="secondary">Create &amp; link ERC-8004 identity</button>
+    <div id="linkResult"></div>
+    <h2>Create an invoice</h2>
+    <label>Amount (tUSD8) <input id="invAmt" type="number" min="0.01" step="0.01" value="1.00" /></label>
+    <label>Only this payer may pay (optional) <input id="invPayer" placeholder="0x… or leave blank for anyone" spellcheck="false" /></label>
+    <label>What it's for <input id="invMemo" placeholder="Roof repair deposit" maxlength="200" /></label>
+    <label>Expires in (hours) <input id="invHours" type="number" min="1" max="720" value="24" /></label>
+    <button id="doInv">Create invoice</button>
+    <div id="invResult"></div>
+  </section>
+
+  <section id="tab-activity" class="tab">
+    <h2>Recent activity</h2>
+    <button id="loadAct">Refresh</button>
+    <ul id="actList" class="feed"></ul>
+  </section>
+</main>
+<footer>
+  <div><b>ConfirmPay</b> — Confirmation of Payee for on-chain invoices.</div>
+  Contracts: <a id="lnkCp" target="_blank" rel="noopener">ConfirmPay</a> · <a id="lnkReg" target="_blank" rel="noopener">PayeeRegistry</a> · tUSD8 has 6 decimals · Funds are held 10 min, then anyone can release them to the vendor.
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
