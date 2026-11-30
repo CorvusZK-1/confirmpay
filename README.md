@@ -21,7 +21,7 @@ Open **https://corvuszk-1.github.io/confirmpay/**. You can do the read-only chec
 | `0xb30b9a4d65320fe84857c13bfea0f5807901182b3188984cb8023904d038fd20` | A real invoice from **Acme Roofing (Demo)**, with its ERC-8004 identity check. Type `Acme Roofing (Demo)` to get the green match. |
 | `0xd9c43a20059d0755fd589dc70a8b1d215148bde19e5ef0d04b14a6075cf2fd14` | A fake invoice from the lookalike **Acme Roofinq (Demo)**. Type the name on your paperwork, `Acme Roofing (Demo)`, and it shows a mismatch. If you try to pay anyway, the contract refuses (`NameMismatch`). |
 
-Both are 0.10 tUSD8, open to any payer, and valid until Jan 31, 2027 (unless someone pays them first). **Check a payee** and **Activity** also work without a wallet.
+Both are 0.10 tUSD8, open to any payer, and valid until Jan 30, 2027, 4 PM PT (unless someone pays them first). **Check a payee** and **Activity** also work without a wallet.
 
 To pay, register a name or create an invoice, connect MetaMask or Rabby; the page adds Aevum testnet (chain 44005) for you. You need test tUSD8 and a little tQDAY from the Aevum faucet.
 
